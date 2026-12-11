@@ -7753,9 +7753,9 @@ body {
       rgba(251, 146, 60, 0.06),
       transparent 30%
     ),
-    var(--oh-bg);
+       var(--oh-bg);
+}
 
-  
 body {
   color: var(--oh-text);
 }
@@ -10035,11 +10035,10 @@ button,
   filter: brightness(1.15);
 }
 
-/* Section divider */
 .section {
   border-color: var(--oh-border);
 }
-}
+
 /* SCROLL PERFORMANCE FIX */
 
 .card,
