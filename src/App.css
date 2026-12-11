@@ -1524,6 +1524,10 @@
 .card {
   overflow: hidden;
   position: relative;
+  border: 1px solid var(--oh-border);
+  background: var(--oh-surface);
+  border-radius: 12px;
+
   transition:
     transform 0.25s ease,
     border-color 0.25s ease,
@@ -1532,9 +1536,13 @@
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: rgba(140, 80, 255, 0.45);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  border-color: var(--oh-accent);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35),
+    0 0 15px color-mix(in srgb, var(--oh-accent) 25%, transparent);
 }
+
 
 
 /* =====================================================
@@ -7747,8 +7755,11 @@ body {
     ),
     var(--oh-bg);
 
+  
+body {
   color: var(--oh-text);
 }
+
 
 
 /* =========================================================
@@ -9960,4 +9971,88 @@ textarea:focus {
 .reader-source-selector select:focus {
   outline: 2px solid #8b5cf6;
   outline-offset: 2px;
+}
+
+/* GLOBAL THEME OVERRIDES - NAVBAR */
+
+.navbar .nav-actions .search-btn {
+  background: var(--theme-accent) !important;
+  border-color: var(--theme-accent) !important;
+  color: white !important;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.nav-active {
+  color: var(--theme-light) !important;
+  background: var(--theme-glow) !important;
+}
+
+.navbar .profile-btn,
+.navbar .login-btn {
+  border-color: var(--theme-accent) !important;
+}
+
+.navbar .profile-btn:hover,
+.navbar .login-btn:hover {
+  background: var(--theme-glow) !important;
+}
+
+/* ===== GLOBAL THEME ACCENTS ===== */
+
+/* Section headings */
+.section h2,
+.section h3,
+.page-title,
+.section-title {
+  color: var(--oh-accent);
+  transition: color 0.25s ease;
+}
+
+/* Primary buttons */
+button,
+.primary-btn,
+.view-all-btn,
+.load-more-btn {
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Common action buttons */
+.primary-btn,
+.view-all-btn,
+.load-more-btn {
+  background: var(--oh-accent-strong);
+  border: 1px solid var(--oh-border);
+  color: white;
+}
+
+.primary-btn:hover,
+.view-all-btn:hover,
+.load-more-btn:hover {
+  box-shadow: 0 0 14px var(--oh-border);
+  filter: brightness(1.15);
+}
+
+/* Section divider */
+.section {
+  border-color: var(--oh-border);
+}
+}
+/* SCROLL PERFORMANCE FIX */
+
+.card,
+.card > img {
+  transition: none !important;
+}
+
+.card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.card:hover > img {
+  transform: none !important;
+  filter: none !important;
 }

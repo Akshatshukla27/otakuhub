@@ -43,6 +43,8 @@ import Signup from "./pages/Signup";
 import Profile from "./pages/Profile";
 import Watchlist from "./pages/Watchlist";
 import Navbar from "./components/Navbar";
+import AIAssistant from "./pages/AIAssistant";
+import AIChatWidget from "./components/AIChatWidget";
 
 const navLinkClass = ({ isActive }) =>
   isActive ? "nav-active" : "";
@@ -2467,75 +2469,46 @@ useEffect(() => {
 // =======================================================
 
 function AppRouter() {
-  return (
-    <>
-      <Navbar />
-      <main className="page-content">
-      <Routes>
-        <Route
-          path="/"
-          element={<App />}
-        />
-       <Route
-  path="/anime/:id"
-  element={<AnimeDetails />}
-/>
-        <Route
-          path="/manga"
-          element={<Manga />}
-        />
-        <Route
-          path="/manhwa"
-          element={<Manhwa />}
-        />
-        <Route
-          path="/anime/:id"
-          element={<AnimeDetails />}
-        />
-        <Route
-          path="/manga/:id"
-          element={<MangaDetails />}
-        />
-        <Route
-          path="/manhwa/:id"
-          element={<ManhwaDetails />}
-        />
-        <Route
-          path="/favorites"
-          element={<Favorites />}
-        />
-        <Route
-          path="/watchlist"
-          element={<Watchlist />}
-        />
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-        <Route
-          path="/signup"
-          element={<Signup />}
-        />
-        <Route
-          path="/profile"
-          element={<Profile />}
-        />
-        <Route
-          path="/:type/:id/read/:chapter"
-          element={<Reader />}
-        />
-<Route
-  path="/"
-  element={<App />}
-/>
+  return (
+    <>
+      <Navbar />
 
-<Route
-  path="/anime"
-  element={<Anime />}
-/>
-        </Routes>
-</main>
-    </>
-  );
+      <main className="page-content">
+        <Routes>
+          <Route path="/" element={<App />} />
+
+          <Route path="/anime" element={<Anime />} />
+          <Route path="/anime/:id" element={<AnimeDetails />} />
+
+          <Route path="/manga" element={<Manga />} />
+          <Route path="/manga/:id" element={<MangaDetails />} />
+
+          <Route path="/manhwa" element={<Manhwa />} />
+          <Route path="/manhwa/:id" element={<ManhwaDetails />} />
+
+          <Route path="/favorites" element={<Favorites />} />
+          <Route path="/watchlist" element={<Watchlist />} />
+
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/profile" element={<Profile />} />
+
+          <Route
+            path="/:type/:id/read/:chapter"
+            element={<Reader />}
+          />
+
+          <Route
+            path="/ai-assistant"
+            element={<AIAssistant />}
+          />
+        </Routes>
+      </main>
+
+      <AIChatWidget />
+    </>
+  );
 }
+
 export default AppRouter;
+

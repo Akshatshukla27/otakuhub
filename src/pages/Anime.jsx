@@ -43,6 +43,9 @@ function Anime() {
   const [page, setPage] =
     useState(1);
 
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);  
+
   const [genres, setGenres] =
     useState([]);
 
@@ -278,130 +281,67 @@ setTimeout(() => {
   // LOAD ALL GENRES
   // =====================================================
 
-  useEffect(() => {
+useEffect(() => {
+  if (isSearching) {
+    return;
+  }
 
-    const loadGenres = async () => {
+  const loadAnime = async () => {
+    const firstPage = page === 1;
 
-      setGenresLoading(true);
-
-      try {
-
-        const data =
-          await getAnimeGenres();
-
-        setGenres(
-          Array.isArray(data)
-            ? data
-            : []
-        );
-
-      } catch (error) {
-
-        console.error(
-          "Error loading anime genres:",
-          error
-        );
-
-        setGenres([]);
-
-      } finally {
-
-        setGenresLoading(false);
-
-      }
-
-    };
-
-
-    loadGenres();
-
-  }, []);
-
-
-  // =====================================================
-  // LOAD ANIME
-  // =====================================================
-
-  useEffect(() => {
-
-    if (isSearching) {
-      return;
+    if (firstPage) {
+      setLoading(true);
+      setHasMore(true);
+    } else {
+      setLoadingMore(true);
     }
 
+    try {
+      let data;
 
-    const loadAnime = async () => {
-
-      setLoading(true);
-
-      try {
-
-        let data;
-
-
-        // ---------------------------------------------
-        // ALL ANIME
-        // ---------------------------------------------
-
-        if (
-          selectedGenre ===
-          "All"
-        ) {
-
-          data =
-            await getTopAnime(
-              page
-            );
-
-        }
-
-
-        // ---------------------------------------------
-        // GENRE ANIME
-        // ---------------------------------------------
-
-        else {
-
-          data =
-            await getAnimeByGenre(
-              selectedGenre,
-              page
-            );
-
-        }
-
-
-        setAnime(
-          Array.isArray(data)
-            ? data
-            : []
-        );
-
-      } catch (error) {
-
-        console.error(
-          "Error loading anime:",
-          error
-        );
-
-        setAnime([]);
-
-      } finally {
-
-        setLoading(false);
-
+      if (selectedGenre === "All") {
+        data = await getTopAnime(page);
+      } else {
+        data = await getAnimeByGenre(selectedGenre, page);
       }
 
-    };
+      const newAnime = Array.isArray(data) ? data : [];
 
+      setAnime((previous) => {
+        if (firstPage) {
+          return newAnime;
+        }
 
-    loadAnime();
+        const existingIds = new Set(
+          previous.map((item) => String(item.mal_id))
+        );
 
-  }, [
-    page,
-    selectedGenre,
-    isSearching,
-  ]);
+        const uniqueNewAnime = newAnime.filter(
+          (item) => !existingIds.has(String(item.mal_id))
+        );
 
+        return [...previous, ...uniqueNewAnime];
+      });
+
+      // AniList returns up to 20 titles per page.
+      setHasMore(newAnime.length === 20);
+
+    } catch (error) {
+      console.error("Error loading anime:", error);
+      setHasMore(false);
+
+      if (firstPage) {
+        setAnime([]);
+      }
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
+  };
+
+  loadAnime();
+
+}, [page, selectedGenre, isSearching]);
 
   // =====================================================
   // SEARCH
@@ -430,6 +370,8 @@ setTimeout(() => {
           ? results
           : []
       );
+
+      setHasMore(false);
 
 
       setIsSearching(true);
@@ -474,6 +416,8 @@ setTimeout(() => {
 
     setShowGenres(false);
 
+    setHasMore(true);
+
   };
 
 
@@ -496,6 +440,8 @@ setTimeout(() => {
     setShowGenres(false);
 
     setGenreSearch("");
+    
+    setHasMore(true);
 
   };
 
@@ -1041,47 +987,21 @@ setTimeout(() => {
           PAGINATION
       ================================================= */}
 
-      {!isSearching && (
-
-        <div className="pagination">
-
-          <button
-            onClick={() =>
-              setPage(
-                (previous) =>
-                  Math.max(
-                    previous - 1,
-                    1
-                  )
-              )
-            }
-            disabled={
-              page === 1
-            }
-          >
-            ← Previous
-          </button>
-
-
-          <span>
-            Page {page}
-          </span>
-
-
-          <button
-            onClick={() =>
-              setPage(
-                (previous) =>
-                  previous + 1
-              )
-            }
-          >
-            Next →
-          </button>
-
-        </div>
-
-      )}
+      
+{!isSearching && anime.length > 0 && (
+  <div className="pagination">
+    {hasMore ? (
+      <button
+        onClick={() => setPage((previous) => previous + 1)}
+        disabled={loadingMore}
+      >
+        {loadingMore ? "Loading..." : "Load More"}
+      </button>
+    ) : (
+      <p>You've reached the end of the anime catalogue!</p>
+    )}
+  </div>
+)}
 
     </div>
 

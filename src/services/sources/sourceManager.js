@@ -379,6 +379,7 @@ export const findReadableChapter = async ({
       );
     })
     .sort((a, b) => b.score - a.score);
+    
     console.table(
   candidates.map(({ manga, score }) => ({
     id: manga.id,

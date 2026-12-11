@@ -14,7 +14,7 @@ const ANILIST_URL =
 ========================================================= */
 
 const ANILIST_CACHE_TIME =
-  30 * 1000; // 30 seconds
+  5 * 60 * 1000; // 5 minutes
 
 const anilistCache =
   new Map();
@@ -24,8 +24,51 @@ const anilistCache =
    Prevents duplicate simultaneous requests.
 ========================================================= */
 
+
 const anilistPendingRequests =
   new Map();
+
+
+/* =========================================================
+   GLOBAL REQUEST QUEUE
+   Spaces out all AniList requests.
+========================================================= */
+
+const ANILIST_MIN_INTERVAL = 1200;
+
+let anilistRequestQueue = Promise.resolve();
+let lastAniListRequestTime = 0;
+
+const sendAniListRequest = (payload) => {
+  const queuedRequest = anilistRequestQueue.then(async () => {
+    const elapsed = Date.now() - lastAniListRequestTime;
+
+    if (elapsed < ANILIST_MIN_INTERVAL) {
+      await new Promise((resolve) =>
+        setTimeout(resolve, ANILIST_MIN_INTERVAL - elapsed)
+      );
+    }
+
+    lastAniListRequestTime = Date.now();
+
+    return axios.post(
+      ANILIST_URL,
+      payload,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        timeout: 15000,
+      }
+    );
+  });
+
+  anilistRequestQueue = queuedRequest.catch(() => {});
+
+  return queuedRequest;
+};
+  
 
 /* =========================================================
    ANILIST REQUEST
@@ -105,25 +148,10 @@ const anilistRequest = async (
               attempt + 1
             }`
           );
-          const response =
-            await axios.post(
-              ANILIST_URL,
-              {
-                query,
-                variables,
-              },
-              {
-                headers: {
-                  "Content-Type":
-                    "application/json",
-
-                  Accept:
-                    "application/json",
-                },
-
-                timeout: 15000,
-              }
-            );
+          const response = await sendAniListRequest({
+  query,
+  variables,
+});
 
 
           /* ===========================================
@@ -170,7 +198,7 @@ const anilistRequest = async (
           ) {
 
             let waitTime =
-              5000 *
+              15000 *
               Math.pow(
                 2,
                 attempt

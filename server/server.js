@@ -77,10 +77,11 @@ app.get("/", (req, res) => {
 // =====================================================
 // AUTH ROUTES
 // =====================================================
-
 const authRoutes = require("./routes/auth");
+const aiRoutes = require("./routes/ai");
 
 app.use("/api/auth", authRoutes);
+app.use("/api/ai", aiRoutes);
 
 // =====================================================
 // 404 ROUTE

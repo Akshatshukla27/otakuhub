@@ -1,0 +1,194 @@
+
+.ai-page {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 50px 24px 80px;
+  color: #fff;
+}
+
+.ai-hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.ai-tag {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ai-hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  margin: 18px 0;
+}
+
+.ai-hero h1 span {
+  color: #a78bfa;
+}
+
+.ai-hero p {
+  color: #aaa;
+  font-size: 16px;
+}
+
+.ai-search-card {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  padding: 30px;
+  background: #171526;
+  border: 1px solid #302b48;
+  border-radius: 18px;
+}
+
+.ai-search-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ai-search-card label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.ai-category-options {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ai-category {
+  padding: 10px 22px;
+  border: 1px solid #48405f;
+  border-radius: 25px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.ai-category.active {
+  background: #7654d8;
+  border-color: #7654d8;
+}
+
+.ai-search-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #48405f;
+  border-radius: 10px;
+  background: #0f0d19;
+  color: white;
+  font-size: 15px;
+}
+
+.ai-submit {
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7654d8, #a05ce6);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ai-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ai-error {
+  text-align: center;
+  color: #ff8585;
+  margin: 25px 0;
+}
+
+.ai-results h2 {
+  margin-bottom: 25px;
+}
+
+.ai-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.ai-result-card {
+  overflow: hidden;
+  background: #171526;
+  border: 1px solid #302b48;
+  border-radius: 14px;
+}
+
+.ai-result-card img,
+.ai-no-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.ai-no-image {
+  display: grid;
+  place-items: center;
+  background: #242035;
+  color: #aaa;
+}
+
+.ai-result-info {
+  padding: 15px;
+}
+
+.ai-result-category {
+  color: #a78bfa;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.ai-result-info h3 {
+  margin: 8px 0;
+}
+
+.ai-result-info p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.ai-reason {
+  line-height: 1.5;
+}
+
+.ai-genres {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.ai-genres span {
+  padding: 5px 9px;
+  background: #29243c;
+  border-radius: 15px;
+  font-size: 11px;
+  color: #c9baff;
+}
+
+@media (max-width: 600px) {
+  .ai-page {
+    padding: 35px 15px 60px;
+  }
+
+  .ai-search-card {
+    padding: 20px;
+  }
+
+  .ai-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ai-result-card img,
+  .ai-no-image {
+    height: 210px;
+  }
+}

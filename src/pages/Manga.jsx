@@ -39,7 +39,11 @@ function Manga() {
   const [currentPage, setCurrentPage] =
     useState(1);
 
-  const totalPages = 10;
+  const [loadingMore, setLoadingMore] =
+    useState(false);
+
+  const [hasMore, setHasMore] =
+    useState(true);
 
   const [
     favoriteMangaIds,
@@ -246,49 +250,56 @@ function Manga() {
   // =====================================================
 
   const loadPopularManga = async (
-    page = 1
+    page = 1,
+    append = false
   ) => {
-
     try {
-
-      setLoading(true);
+      if (append) {
+        setLoadingMore(true);
+      } else {
+        setLoading(true);
+      }
 
       setError("");
 
+      const results = await getPopularManga(page);
+      const newManga = Array.isArray(results) ? results : [];
 
-      const results =
-        await getPopularManga(
-          page
-        );
+      if (append) {
+        setManga((previous) => {
+          const existingIds = new Set(
+            previous.map((item) => String(item.id))
+          );
 
+          const uniqueNewManga = newManga.filter(
+            (item) => !existingIds.has(String(item.id))
+          );
 
-      setManga(
-        results || []
-      );
+          return [...previous, ...uniqueNewManga];
+        });
+      } else {
+        setManga(newManga);
+      }
 
+      setCurrentPage(page);
 
-      setCurrentPage(
-        page
-      );
+      // AniList returns up to 20 items per page.
+      setHasMore(newManga.length === 20);
 
     } catch (error) {
-
       console.error(
         "Popular manga loading error:",
         error
       );
-
 
       setError(
         "Unable to load manga. Please try again."
       );
 
     } finally {
-
       setLoading(false);
-
+      setLoadingMore(false);
     }
-
   };
 
 
@@ -331,10 +342,8 @@ function Manga() {
         results || []
       );
 
-
-      setCurrentPage(
-        1
-      );
+      setCurrentPage(1);
+      setHasMore(false);
 
     } catch (error) {
 
@@ -367,58 +376,24 @@ function Manga() {
 
     setError("");
 
+    setCurrentPage(1);
+    setHasMore(true);
     loadPopularManga(1);
 
   };
 
 
   // =====================================================
-  // PAGE CHANGE
+  // LOAD MORE
   // =====================================================
 
-  const handlePageChange = (
-    page
-  ) => {
-
-    if (
-      page < 1 ||
-      page > totalPages ||
-      page === currentPage ||
-      loading
-    ) {
-
+  const handleLoadMore = () => {
+    if (loading || loadingMore || !hasMore || query.trim()) {
       return;
-
     }
 
-
-    setQuery("");
-
-    loadPopularManga(
-      page
-    );
-
+    loadPopularManga(currentPage + 1, true);
   };
-
-
-  // =====================================================
-  // PAGE NUMBERS
-  // =====================================================
-
-  const pageNumbers = [];
-
-
-  for (
-    let page = 1;
-    page <= totalPages;
-    page++
-  ) {
-
-    pageNumbers.push(
-      page
-    );
-
-  }
 
 
   // =====================================================
@@ -608,7 +583,7 @@ function Manga() {
 
               {query.trim()
                 ? `${manga.length} results`
-                : `Page ${currentPage} of ${totalPages}`}
+                : `${manga.length} titles loaded`}
 
             </span>
 
@@ -781,75 +756,22 @@ function Manga() {
           </div>
 
 
-          {/* ================= PAGINATION ================= */}
+          {/* ================= LOAD MORE ================= */}
 
-          {!query.trim() && (
-
+          {!query.trim() && manga.length > 0 && (
             <div className="pagination">
-
-              <button
-                className="pagination-btn"
-                onClick={() =>
-                  handlePageChange(
-                    currentPage - 1
-                  )
-                }
-                disabled={
-                  currentPage === 1 ||
-                  loading
-                }
-              >
-                ←
-              </button>
-
-
-              {pageNumbers.map(
-                (page) => (
-
-                  <button
-                    key={
-                      page
-                    }
-                    className={`pagination-btn ${
-                      currentPage ===
-                      page
-                        ? "pagination-active"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      handlePageChange(
-                        page
-                      )
-                    }
-                    disabled={
-                      loading
-                    }
-                  >
-                    {page}
-                  </button>
-
-                )
+              {hasMore ? (
+                <button
+                  className="pagination-btn"
+                  onClick={handleLoadMore}
+                  disabled={loadingMore || loading}
+                >
+                  {loadingMore ? "Loading..." : "Load More"}
+                </button>
+              ) : (
+                <p>You've reached the end of the manga catalogue!</p>
               )}
-
-
-              <button
-                className="pagination-btn"
-                onClick={() =>
-                  handlePageChange(
-                    currentPage + 1
-                  )
-                }
-                disabled={
-                  currentPage ===
-                    totalPages ||
-                  loading
-                }
-              >
-                →
-              </button>
-
             </div>
-
           )}
 
         </>
