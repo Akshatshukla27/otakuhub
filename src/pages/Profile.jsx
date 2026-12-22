@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { API_BASE_URL } from "../services/config";
 
 function Profile() {
   const [currentUser, setCurrentUser] = useState(null);
@@ -40,7 +41,7 @@ function Profile() {
 
         const profileResponse =
           await fetch(
-            "http://localhost:5000/api/auth/profile",
+           `${API_BASE_URL}/api/auth/profile`,
             {
               headers: {
                 Authorization:
@@ -64,7 +65,7 @@ function Profile() {
 
         const progressResponse =
           await fetch(
-            "http://localhost:5000/api/auth/progress",
+            `${API_BASE_URL}/api/auth/progress`,
             {
               headers: {
                 Authorization:

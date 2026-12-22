@@ -14,6 +14,7 @@ import {
 import {
   findReadableChapter,
 } from "../services/sources/sourceManager";
+import { API_BASE_URL } from "../services/config";
 function Reader() {
   const {
     type,
@@ -81,7 +82,7 @@ function Reader() {
         try {
           const response =
             await fetch(
-              "http://localhost:5000/api/auth/progress",
+              `${API_BASE_URL}/api/auth/progress`,
               {
                 method: "GET",
                 headers: {
@@ -443,7 +444,7 @@ throw new Error(
         try {
           const response =
             await fetch(
-              "http://localhost:5000/api/auth/progress",
+              `${API_BASE_URL}/api/auth/progress`,
               {
                 method: "PUT",
                 headers: {

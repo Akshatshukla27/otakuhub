@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from "../services/config";
 
 function Favorites() {
   const [favorites, setFavorites] =
@@ -352,7 +353,7 @@ function Favorites() {
       try {
         const response =
           await fetch(
-            "http://localhost:5000/api/auth/favorites",
+            `${API_BASE_URL}/api/auth/favorites`,
             {
               method: "PUT",
 

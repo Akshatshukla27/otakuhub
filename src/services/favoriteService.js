@@ -1,8 +1,5 @@
 
-const API_URL = (
-  import.meta.env.VITE_API_URL ||
-  "http://localhost:5000"
-).replace(/\/$/, "");
+import { API_BASE_URL } from "./config";
 
 export const syncFavorites = async (favorites) => {
   const token = localStorage.getItem("otakuhubToken");
@@ -13,7 +10,7 @@ export const syncFavorites = async (favorites) => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/auth/favorites`,
+      `${API_BASE_URL}/api/auth/favorites`,
       {
         method: "PUT",
         headers: {

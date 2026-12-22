@@ -5,6 +5,7 @@ import {
 } from "./services/favorites";
 
 import { syncFavorites } from "./services/favoriteService";
+import { API_BASE_URL } from "./services/config";
 
 import { useEffect, useState } from "react";
 import {
@@ -154,8 +155,7 @@ useEffect(() => {
     if (token) {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/auth/progress/${type}/${id}`,
-          {
+`${API_BASE_URL}/api/auth/progress/${type}/${id}`,          {
             method: "DELETE",
             headers: {
               Authorization: `Bearer ${token}`,
@@ -478,7 +478,7 @@ useEffect(() => {
 
           const response = await fetch(
 
-            "http://localhost:5000/api/auth/progress",
+         `${API_BASE_URL}/api/auth/progress`,
 
             {
 
