@@ -1310,10 +1310,12 @@ useEffect(() => {
 
                         <div className="trending-image-wrapper">
 
-                          <img
-                            src={item.image}
-                            alt={item.title}
-                          />
+                         <img
+  src={item.image}
+  alt={item.title}
+  loading="lazy"
+  decoding="async"
+/>
 
                           <span
                             className={`trending-badge trending-${item.type}`}
